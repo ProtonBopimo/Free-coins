@@ -2,213 +2,371 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Verification Required</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOPIMO FREE COINS</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
+
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Inter,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 body{
-  height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background: radial-gradient(circle at top,#141e30,#0a0f1c);
-  color:white;
-  overflow:hidden;
+    font-family:'Inter',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at top,#2d5bff 0%,#08111f 40%,#05070c 100%);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
 
+/* background glow */
+
+.bg-glow{
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:#2d5bff;
+    filter:blur(180px);
+    opacity:0.25;
+    border-radius:50%;
+    animation:float 8s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-30px);}
+    100%{transform:translateY(0px);}
+}
+
+/* particles */
+
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    opacity:0.3;
+    border-radius:50%;
+    animation:particles linear infinite;
+}
+
+@keyframes particles{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100vh);
+    }
+}
+
+/* card */
+
 .card{
-  width:420px;
-  padding:30px;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.1);
-  border-radius:18px;
-  backdrop-filter:blur(18px);
-  text-align:center;
+    position:relative;
+    width:500px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:
+    0 0 40px rgba(0,0,0,0.5),
+    0 0 80px rgba(45,91,255,0.25);
+    text-align:center;
+    z-index:10;
+}
+
+/* title */
+
+.logo{
+    font-size:58px;
+    margin-bottom:10px;
 }
 
 h1{
-  font-size:22px;
-  margin-bottom:10px;
+    font-size:42px;
+    font-weight:900;
+    margin-bottom:10px;
 }
 
-p{
-  color:#a9b4c7;
-  font-size:13px;
-  margin-bottom:20px;
+.subtitle{
+    color:#a9b4c7;
+    margin-bottom:35px;
+    line-height:1.5;
 }
+
+/* fake stats */
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:30px;
+    gap:15px;
+}
+
+.stat{
+    flex:1;
+    padding:15px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.05);
+}
+
+.stat h2{
+    font-size:22px;
+}
+
+.stat p{
+    font-size:13px;
+    color:#93a0b6;
+}
+
+/* button */
 
 button{
-  width:100%;
-  padding:12px;
-  border:none;
-  border-radius:10px;
-  background:linear-gradient(90deg,#4c7dff,#6aa0ff);
-  color:white;
-  font-weight:700;
-  cursor:pointer;
-  margin-top:10px;
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    background:linear-gradient(90deg,#3f74ff,#5d8dff);
+    color:white;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.25s;
+    box-shadow:0 0 30px rgba(63,116,255,0.4);
 }
 
 button:hover{
-  transform:scale(1.02);
+    transform:scale(1.03);
+    box-shadow:0 0 50px rgba(63,116,255,0.8);
 }
 
-/* captcha box */
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:15px;
+/* loading section */
+
+.loading-area{
+    margin-top:30px;
+    display:none;
 }
 
-.box{
-  padding:18px;
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:10px;
-  cursor:pointer;
-  font-size:12px;
-  color:#cfd8ff;
+.loading-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:14px;
+    color:#9eb1d1;
 }
 
-.box:hover{
-  background:rgba(255,255,255,0.1);
-}
-
-/* loader */
-.loader{
-  display:none;
-  margin-top:20px;
-}
-
-.bar-bg{
-  width:100%;
-  height:12px;
-  background:rgba(255,255,255,0.08);
-  border-radius:999px;
-  overflow:hidden;
+.bar-box{
+    width:100%;
+    height:24px;
+    background:rgba(255,255,255,0.07);
+    border-radius:999px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
 }
 
 .bar{
-  width:0%;
-  height:100%;
-  background:linear-gradient(90deg,#4c7dff,#7aa8ff);
-  transition:0.2s;
+    width:0%;
+    height:100%;
+    border-radius:999px;
+    background:
+    linear-gradient(
+    90deg,
+    #4c7dff,
+    #70a1ff,
+    #4c7dff);
+    background-size:300%;
+    animation:shine 2s linear infinite;
+    transition:width 0.2s;
+}
+
+@keyframes shine{
+    from{
+        background-position:0%;
+    }
+    to{
+        background-position:300%;
+    }
 }
 
 .status{
-  font-size:13px;
-  margin-top:10px;
-  color:#b9c7df;
+    margin-top:18px;
+    font-size:15px;
+    color:#b9c7df;
+    min-height:25px;
 }
+
+/* tiny footer */
+
+.footer{
+    margin-top:25px;
+    font-size:12px;
+    color:#6f809f;
+}
+
 </style>
 </head>
-
 <body>
 
-<div class="card" id="captcha">
+<div class="bg-glow"></div>
 
-<h1>Security Verification</h1>
-<p>Confirm you are not a robot to continue</p>
+<!-- particles -->
+<script>
+for(let i=0;i<80;i++){
+    const p=document.createElement('div');
+    p.className='particle';
 
-<div class="grid">
-  <div class="box" onclick="fail()">Car</div>
-  <div class="box" onclick="fail()">Bus</div>
-  <div class="box" onclick="pass()">Robot 🤖</div>
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=
+    (Math.random()*10+5)+'s';
 
-  <div class="box" onclick="fail()">Tree</div>
-  <div class="box" onclick="fail()">House</div>
-  <div class="box" onclick="fail()">Cloud</div>
-</div>
+    p.style.opacity=Math.random()*0.5;
 
-</div>
+    document.body.appendChild(p);
+}
+</script>
 
-<div class="card loader" id="loader">
+<div class="card">
 
-<h1>Reward System</h1>
-<p>Validating session...</p>
+    <div class="logo">🪙</div>
 
-<div class="bar-bg">
-  <div class="bar" id="bar"></div>
-</div>
+    <h1>FREE 10,000 COINS</h1>
 
-<div class="status" id="status">Starting...</div>
+    <div class="subtitle">
+        Official Bopimo seasonal reward distribution.<br>
+        Limited-time promotional giveaway event.
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2>42K+</h2>
+            <p>Claims Today</p>
+        </div>
+
+        <div class="stat">
+            <h2>99.9%</h2>
+            <p>Success Rate</p>
+        </div>
+
+        <div class="stat">
+            <h2>LIVE</h2>
+            <p>Server Status</p>
+        </div>
+
+    </div>
+
+    <button onclick="startClaim()">
+        CLAIM FREE COINS
+    </button>
+
+    <div class="loading-area" id="loadingArea">
+
+        <div class="loading-top">
+            <span>Generating Coins...</span>
+            <span id="percent">0%</span>
+        </div>
+
+        <div class="bar-box">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <div class="status" id="status">
+            Connecting to reward servers...
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Secure encrypted reward transfer system
+    </div>
 
 </div>
 
 <script>
 
-let p = 0;
-let interval;
+let progress = 0;
 
-const loader = document.getElementById("loader");
-const captcha = document.getElementById("captcha");
-const bar = document.getElementById("bar");
-const statusText = document.getElementById("status");
+const bar = document.getElementById('bar');
+const percent = document.getElementById('percent');
+const statusText = document.getElementById('status');
+const loadingArea = document.getElementById('loadingArea');
 
-const msgs = [
-  "Checking browser integrity...",
-  "Scanning for bots...",
-  "Verifying identity...",
-  "Allocating reward tokens...",
-  "Encrypting connection..."
+const fakeMessages = [
+    "Verifying account...",
+    "Connecting to Bopimo servers...",
+    "Checking reward eligibility...",
+    "Decrypting coin packets...",
+    "Generating secure transaction...",
+    "Injecting bonus rewards...",
+    "Finalizing transfer..."
 ];
 
-function fail(){
-  alert("Verification failed. Try again 🤖");
-}
+function startClaim(){
 
-function pass(){
-  captcha.style.display = "none";
-  loader.style.display = "block";
+    loadingArea.style.display='block';
 
-  let i = 0;
+    let msgIndex = 0;
 
-  interval = setInterval(()=>{
+    const interval = setInterval(()=>{
 
-    if(p < 92){
+        if(progress < 92){
 
-      p += Math.random()*2.5;
-      if(p > 92) p = 92;
+            progress += Math.random()*3;
 
-      bar.style.width = p + "%";
+            if(progress > 92){
+                progress = 92;
+            }
 
-      if(Math.random() > 0.7){
-        statusText.innerText = msgs[i % msgs.length];
-        i++;
-      }
+            bar.style.width = progress + '%';
+            percent.innerText =
+            Math.floor(progress) + '%';
 
-    } else {
+            if(Math.random() > 0.7){
+                statusText.innerText =
+                fakeMessages[msgIndex %
+                fakeMessages.length];
 
-      clearInterval(interval);
-      statusText.innerText = "Finalizing reward...";
+                msgIndex++;
+            }
 
-      setTimeout(()=>{
+        }else{
 
-        bar.style.width = "100%";
-        statusText.innerText = "Reward delivered successfully.";
+            clearInterval(interval);
 
-        setTimeout(()=>{
+            statusText.innerText =
+            "Server overload detected... retrying";
 
-          window.location.href =
-          "https://www.youtube.com/watch?v=5T5BY1j2MkE";
+            /* evil pause */
 
-        },1500);
+            setTimeout(()=>{
 
-      },300000); // 5 min delay
+                percent.innerText='100%';
+                bar.style.width='100%';
 
-    }
+                statusText.innerText =
+                "Coins delivered successfully.";
 
-  },120);
+                setTimeout(()=>{
+
+                    window.location.href =
+                    "https://www.youtube.com/watch?v=5T5BY1j2MkE";
+
+                },2000);
+
+            },300000); // 5 minutes
+
+        }
+
+    },120);
 
 }
 
